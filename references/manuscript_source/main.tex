@@ -1,0 +1,55 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Class Weighting Under Fixed Synthetic Evaluation: A Controlled Random Forest Teaching Experiment}
+\author{\IEEEauthorblockN{Research by Design --- Class 09}\IEEEauthorblockA{Concept to Conference | Worked manuscript example}}
+\maketitle
+\begin{abstract}
+An improvement during development need not translate into a consistent independent-evaluation benefit. We illustrate this distinction using a controlled Random Forest experiment on synthetic binary-classification data. Four conditions cross class weighting and tree depth; the focal contrast compares weighted and unweighted unrestricted forests using identical partitions, 80 trees, three paired training seeds, and a fixed threshold of 0.50. The mean paired macro-F1 differences were +0.72 percentage points (pp) in validation, $-2.29$ pp on internal test, and $-1.09$ pp on external test. Exploratory paired bootstrap intervals included zero in all three cohorts. The experiment therefore does not establish a consistent benefit of weighting, nor does it establish equivalence. This worked example illustrates how an experimental finding becomes a bounded scientific claim.
+\end{abstract}
+\begin{IEEEkeywords}controlled evaluation, Random Forest, class weighting, synthetic data, reproducibility\end{IEEEkeywords}
+\section{Introduction}
+\noindent\textbf{Teaching example only.} This manuscript reports an executed synthetic experiment. It is not a clinical study, a verified novel contribution, or a submission-ready paper.
+\par\medskip
+Performance measured within a development setting cannot, on its own, establish performance on independently generated observations. Consequently, an intervention selected for its apparent development benefit should be examined under a protocol that retains independent evaluation conditions. Class weighting provides a convenient intervention for illustrating this distinction: changing the relative contribution of classes to model fitting can alter classification behavior, but the direction of a metric change is not guaranteed.
+
+This teaching experiment asks whether class weighting changes macro-F1 across fixed validation and independent test cohorts. The comparison is deliberately restricted to a reproducible synthetic setting so that the evaluation process, rather than an assertion of methodological novelty, remains the focus. The objective is to report the magnitude, direction and uncertainty of the observed difference and distinguish the evidence from the claims it cannot support.
+\section{Related Work and Scope}
+A genuine research submission must establish the problem and unresolved scientific question through a verified literature synthesis, compare the closest existing studies and justify the selected intervention. These prerequisites have not been established for the present synthetic case. The published breast-ultrasound examples taught in Class 02 concern a different research domain and are not used to claim novelty for this experiment. This section is intentionally a scope disclosure rather than a fabricated literature review.
+\section{Methods}
+\subsection{Synthetic data and partitions}
+The generator used five independently sampled standard-normal features. For each row, a binary label was drawn from a Bernoulli distribution with probability $\sigma(z)$, where $\sigma$ denotes the logistic sigmoid and
+\begin{equation}
+z=1.25x_1-0.8x_2+0.7x_3x_4-0.95+\epsilon,
+\end{equation}
+with $\epsilon\sim\mathcal{N}(0,0.65^2)$. Six hundred source observations were generated with seed 704 and divided using stratified splitting into 360 training, 120 validation and 120 internal test observations. An independent external cohort of 200 observations was generated with seed 705. Its first measured feature was shifted by +1 after label generation. Each row was an independent unit and no group crossed partitions. The shift is an artificial measurement perturbation, not a representation of a specific clinical environment.
+\subsection{Experimental conditions}
+Four Random Forest conditions formed a $2\times2$ design: unrestricted unweighted (A), unrestricted balanced weighting (B), depth-three unweighted (C), and depth-three balanced weighting (D). Each used square-root feature subsampling, one worker, and the same final budget of 80 trees, with seeds 11, 22 and 33 paired between arms. The training histories at 10, 20, 40 and 80 trees were descriptive, not a validation-based selection procedure. Independent evaluation used the fixed final models. The focal contrast is B minus A, holding the depth restriction unchanged.
+\subsection{Evaluation and exploratory uncertainty}
+Macro-F1 was the registered primary metric and positive-class decisions used a threshold of 0.50. Sensitivity and specificity were secondary measures. For each cohort, the effect was the mean of the three paired seed-specific differences. Class 08 additionally computed exploratory percentile intervals using 2,000 paired group-bootstrap resamples per cohort (NumPy seed 2026); the same resampled observations were used across all paired fitted models. These intervals describe conditional evaluation-sample uncertainty and do not incorporate model retraining uncertainty.
+\section{Results}
+The weighted unrestricted forest showed a small positive validation difference, but both independent-test point estimates were negative (Table~\ref{tab:primary}, Fig.~\ref{fig:effect}). The conditional intervals included zero in every cohort. On the external cohort, the weighted arm's mean sensitivity was 0.6234 compared with 0.6753 for the reference, while specificity was 0.6856 compared with 0.6640. This constitutes a descriptive trade-off, not an established statistically significant secondary effect.
+\begin{table}[t]
+\caption{Mean macro-F1 across fitted seeds and exploratory paired differences (B--A). Differences and intervals are in pp.}
+\label{tab:primary}\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrr}\toprule
+Cohort & A & B & $\Delta$ & 95\% interval\\\midrule
+Validation & 0.6842 & 0.6914 & +0.72 & [-3.32, +4.38] \\
+Internal test & 0.5871 & 0.5642 & -2.29 & [-5.64, +0.81] \\
+External test & 0.6608 & 0.6500 & -1.09 & [-4.22, +1.95] \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{paired_effect.pdf}\caption{Mean paired macro-F1 differences and conditional 95\% percentile bootstrap intervals. Zero indicates no observed difference. The intervals do not account for retraining variability.}\label{fig:effect}\end{figure}
+\section{Discussion}
+The discrepancy between the validation point estimate and the independent-test point estimates illustrates why development performance should not be used as evidence of external benefit. The class-specific external results also show that an aggregate metric can obscure changes in operating behavior. Weighting may change the distribution of classification scores, but the present comparison does not establish the mechanism of individual prediction changes. A targeted analysis of score distributions or a separately justified study would be needed to investigate that explanation.
+
+The observed differences should not be described as proof of inferiority or as evidence of equivalence. Although the intervals include zero, an equivalence claim would require a justified equivalence margin and an appropriate analysis. Similarly, any claim of clinical utility would exceed the scope of the synthetic data. In a real manuscript, the discussion would additionally connect the findings to directly relevant verified literature.
+\section{Limitations}
+The study uses one synthetic label generator, a single artificial feature shift and three paired fitted seeds. The fixed partitions and model fits constrain the scope of inference; bootstrap intervals reflect conditional evaluation-sample uncertainty, not retraining uncertainty. Secondary analyses are descriptive, and the additional bootstrap analysis is instructional and exploratory. No clinical or real-world benefit can be inferred.
+\section{Conclusion}
+Under the illustrated synthetic protocol, class weighting did not consistently improve independent-cohort macro-F1. The uncertainty and class-specific trade-off limit any broader conclusion. The appropriate contribution of this worked example is pedagogical: it demonstrates how to report a negative or inconclusive comparison without turning an observed difference into an unsupported scientific claim.
+\section*{Reproducibility and source artifacts}
+The Class 07 experiment notebook generated the runs and prediction records; the Class 08 statistics notebook recomputed metrics and exploratory bootstrap intervals. Their exported evidence bundle contains the protocol and manifest fingerprints. The accompanying package contains the Class 08 evidence JSON and a figure generated directly from its bootstrap summary. These are course artifacts, not external scholarly references. No authorship or publication readiness is implied.
+\end{document}

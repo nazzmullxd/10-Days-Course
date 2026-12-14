@@ -1,0 +1,9 @@
+# CPU is sufficient for the small supplied laboratories.
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.6
+matplotlib>=3.9
+torch>=2.5
+torchvision>=0.20
+nbclient>=0.10
+ipykernel>=6.29

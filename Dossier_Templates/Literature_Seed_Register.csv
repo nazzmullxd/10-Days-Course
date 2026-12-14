@@ -1,0 +1,5 @@
+id,title,authors,year,doi,verified_record,verification_boundary
+S01,DiaBD: A diabetes dataset for enhanced risk analysis and research in Bangladesh,Prama et al.,2025,10.1016/j.dib.2025.111746,https://pubmed.ncbi.nlm.nih.gov/40612465/,metadata verified; full relevant method extraction pending
+S02,BUS-BRA: A breast ultrasound dataset for assessing computer-aided diagnosis systems,Gómez-Flores et al.,2024,10.1002/mp.16812,https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.16812,identity verified; selected-release audit and method extraction pending
+S03,Curated benchmark dataset for ultrasound based breast lesion analysis,Pawłowska et al.,2024,10.1038/s41597-024-02984-z,https://pubmed.ncbi.nlm.nih.gov/38297002/,metadata and collection identity verified; exact contrast extraction pending
+S04,Breast Ultrasound AI Under Dataset Shift: A Patient-Leakage-Aware Benchmark,Lulu Wang,2026,10.3390/diagnostics16101537,https://www.mdpi.com/2075-4418/16/10/1537,publisher and methods inspected; exact candidate-gap comparison remains student work

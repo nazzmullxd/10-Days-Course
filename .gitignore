@@ -1,0 +1,29 @@
+# Earlier versions and local development
+Archive/
+Original_Backup/
+redesign/
+tools/
+.tools/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.zip
+
+# Generated training and analysis outputs
+**/rbd*_output/
+**/rbd05_synthetic_lab/
+Real_Data_Resources/real_digits_project/
+*.joblib
+*.pt
+*.pth
+project_analysis/
+
+# Personal workbook exports and local configuration
+Research_Dossier*.json
+Research_Dossier*.md
+.env
+.env.*
+.DS_Store
+Thumbs.db
